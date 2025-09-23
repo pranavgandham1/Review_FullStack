@@ -191,7 +191,7 @@ class App extends Component {
 
         <div id="header">
           <img className="logo" src="logo.jpg" alt="" />
-          <div className="logoText"> 2300031498 Blood Banking System</div>
+          <div className="logoText">Blood Banking System</div>
           <img className="signinIcon" src="signin.jpg" alt="" onClick={this.showSignin} />
           <label className="signinText" onClick={this.showSignin}>signIn</label>
         </div>

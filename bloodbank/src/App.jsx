@@ -6,6 +6,7 @@ import { callApi, setSession } from "./api";
 class App extends Component {
   constructor(props) {
     super(props);
+    // bind methods
     this.userRegistration = this.userRegistration.bind(this);
     this.forgetpassword = this.forgetpassword.bind(this);
     this.signin = this.signin.bind(this);
@@ -135,6 +136,7 @@ class App extends Component {
     if (parts[0] === "200") {
       const token = parts[1];
       setSession("csrid", token, 1);
+      // redirect to dashboard — change if your routing differs
       window.location.replace("/dashboard");
     } else {
       const responseDiv1 = document.getElementById("responseDiv1");
@@ -146,11 +148,11 @@ class App extends Component {
   render() {
     return (
       <div id="container">
-        <div id="popup" onClick={this.closeSignin} style={{ display: "none" }}>
+        <div id="popup" onClick={this.closeSignin} style={{display:"none"}}>
           <div id="popupWindow">
             <div id="popupHeader">Login</div>
 
-            <div id="signin" style={{ display: "block" }}>
+            <div id="signin" style={{display:"block"}}>
               <label className="usernameLabel">User Name</label>
               <input type="text" id="username" />
               <label className="passwordLabel">Password</label>
@@ -164,7 +166,7 @@ class App extends Component {
               </div>
             </div>
 
-            <div id="signup" style={{ display: "none" }}>
+            <div id="signup" style={{display:"none"}}>
               <label className="firstName">FullName:</label>
               <input type="text" id="firstname" />
               <label className="email">Email:</label>
@@ -172,30 +174,35 @@ class App extends Component {
               <label>Select Role</label>
               <select id="role">
                 <option value=""></option>
-                <option value="1">Doctor</option>
-                <option value="2">Patients</option>
-                <option value="3">Appointments</option>
+                <option value="1">Donor</option>
+                <option value="2">Inventory</option>
+                <option value="3">Requests</option>
               </select>
               <label className="password">Password:</label>
               <input type="password" id="signuppassword" />
               <label className="confirmpassword">Confirm Password</label>
               <input type="password" id="confirmpassword" />
               <button onClick={this.userRegistration}>Register</button>
-              <div>Already have an account? <span onClick={this.showSignin}>Sign In</span></div>
+              <div>Already You have an account?<span onClick={this.showSignin}>signIn</span></div>
             </div>
+
           </div>
         </div>
 
         <div id="header">
-          <div className="logoText">KLU Hospital</div>
-          <label className="signinText" onClick={this.showSignin}>Sign In</label>
+          <img className="logo" src="logo.jpg" alt="" />
+          <div className="logoText">Blood Banking System</div>
+          <img className="signinIcon" src="signin.jpg" alt="" onClick={this.showSignin} />
+          <label className="signinText" onClick={this.showSignin}>signIn</label>
         </div>
 
         <div id="content">
-          {/* Content area, no image now */}
+          <img src="dp.jpg" alt="" />
         </div>
 
-        <div id="footer"></div>
+        <div id="footer">
+          <label className="copyrightText">copyright © 2024 All rights are reserved Blood Banking System</label>
+        </div>
       </div>
     );
   }
